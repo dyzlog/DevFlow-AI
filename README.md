@@ -4,6 +4,8 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688.svg)](https://fastapi.tiangolo.com/)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15-black.svg)](https://nextjs.org/)
+[![CI](https://github.com/dyzlog/DevFlow-AI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dyzlog/DevFlow-AI/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/dyzlog/DevFlow-AI?label=release)](https://github.com/dyzlog/DevFlow-AI/releases)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 **中文** | [English](README.en.md)
@@ -12,7 +14,7 @@ DevFlow AI 是一个面向 GitHub PR / Issue 研发协作的**全栈 AI Agent �
 
 > 一句话：把「看 Issue、审 PR、查 CI、问项目知识」这些零散的研发协作动作，交给一个可追溯、可验证、有安全边界的 AI 工作台。
 
-[更新日志](CHANGELOG.md) · [架构文档](docs/architecture/system_design.md) · [贡献指南](CONTRIBUTING.md) · [安全策略](SECURITY.md)
+[项目主页](https://dyzlog.github.io/DevFlow-AI/) · [更新日志](CHANGELOG.md) · [架构文档](docs/architecture/system_design.md) · [贡献指南](CONTRIBUTING.md) · [安全策略](SECURITY.md)
 
 ## 目录
 

@@ -20,6 +20,8 @@
 - [.github/dependabot.yml](.github/dependabot.yml) 为 pip、npm、github-actions 统一忽略 `semver-major` 更新，并关闭了此前由首轮扫描创建的 10 个 Dependabot PR。
 - 前端升级 `next` 与 `eslint-config-next` 到 `15.5.29`（保持 15.x 精确版本），并执行 `npm audit fix` 修复无需破坏性变更的依赖告警；`npm audit` 剩余 2 项（Next.js 15.x 及其内置 postcss），修复需要升级到 Next.js 16 主版本。
 - 重新生成 `docs/images/` 下的四张界面截图，改用新的演示仓库命名。
+- 新增项目主页 `docs/index.html`（GitHub Pages 发布），README 增加 CI、Release 徽章与项目主页入口。
+- 发布首个开源版本 `v0.1.0`。
 
 ### 验证
 

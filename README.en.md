@@ -4,6 +4,8 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688.svg)](https://fastapi.tiangolo.com/)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15-black.svg)](https://nextjs.org/)
+[![CI](https://github.com/dyzlog/DevFlow-AI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dyzlog/DevFlow-AI/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/dyzlog/DevFlow-AI?label=release)](https://github.com/dyzlog/DevFlow-AI/releases)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 [中文](README.md) | **English**
@@ -12,7 +14,7 @@ DevFlow AI is a **full-stack AI Agent workspace for GitHub pull request and issu
 
 > In short: bring issue triage, PR review, CI debugging and project Q&A together in one traceable, verifiable AI workspace with clear safety boundaries.
 
-[Changelog](CHANGELOG.md) · [Architecture docs](docs/architecture/system_design.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Project site](https://dyzlog.github.io/DevFlow-AI/) · [Changelog](CHANGELOG.md) · [Architecture docs](docs/architecture/system_design.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Table of Contents
 
