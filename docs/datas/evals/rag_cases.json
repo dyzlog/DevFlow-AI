@@ -3,7 +3,7 @@
   "dataset_version": "2026-10-23",
   "name": "devflow-real-project-rag-baseline",
   "label": "DevFlow AI 固定知识问答基线（2026-10-23）",
-  "description": "5 条人工维护的课程回归题，配套知识位于 docs/datas/knowledge_base；须先导入当前评测仓库。用于复现调用链与回归，不是外部盲测集。",
+  "description": "5 条人工维护的回归题，配套知识位于 docs/datas/knowledge_base；须先导入当前评测仓库。用于复现调用链与回归，不是外部盲测集。",
   "recommended": true,
   "cases": [
     {

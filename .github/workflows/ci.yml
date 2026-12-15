@@ -21,19 +21,11 @@ jobs:
       run:
         working-directory: backend
     env:
-      # Offline defaults: SQLite in memory, deterministic embedding, no Milvus,
-      # no auto sync and no paid model calls. Tests requiring PostgreSQL or a
-      # live LLM skip themselves unless the matching environment variables are set.
-      DATABASE_URL: sqlite+pysqlite:///:memory:
-      MILVUS_ENABLED: "false"
-      EMBEDDING_PROVIDER: deterministic
-      EMBEDDING_MODEL: deterministic-demo
-      EMBEDDING_DIMENSIONS: "128"
-      AUTO_SYNC_ENABLED: "false"
-      RAG_LLM_ENABLED: "false"
-      RAGAS_ENABLED: "false"
-      DEMO_MODE: "true"
-      LLM_API_KEY: ""
+      # Tests create their own SQLite databases and skip PostgreSQL / live LLM
+      # cases unless DEVFLOW_TEST_POSTGRES_URL / DEVFLOW_RUN_LIVE_LLM are set.
+      # Do not force MILVUS_ENABLED / RAG_LLM_ENABLED / RAGAS_ENABLED off here:
+      # the suite asserts the default-enabled behavior with fake clients.
+      DATABASE_URL: "sqlite+pysqlite:///:memory:"
     steps:
       - uses: actions/checkout@v4
 

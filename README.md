@@ -41,9 +41,9 @@ DevFlow AI 是一个面向 GitHub PR / Issue 研发协作的**全栈 AI Agent �
 | --- | --- |
 | ![首页对话工作台](docs/images/dashboard.png) | ![RAG 知识库](docs/images/rag.png) |
 
-| Issue 分析 | 多 Agent 工作流运行 |
+| Issue 分析 | ChatAgent RAGAS 评测 |
 | --- | --- |
-| ![Issue 分析](docs/images/issues.png) | ![工作流运行](docs/images/workflow-runs.png) |
+| ![Issue 分析](docs/images/issues.png) | ![评测工作台](docs/images/evals.png) |
 
 > 截图来自本地 SQLite 演示环境（见 [本地演示模式](#本地演示模式)），使用内置合成演示数据，不连接真实 GitHub 仓库。
 
@@ -353,9 +353,11 @@ python -m pytest app/tests -q
 - 需要专用 PostgreSQL 测试库的测试：设置 `DEVFLOW_TEST_POSTGRES_URL` 后运行（测试会创建并清理专属临时 schema）；
 - 需要真实模型的测试：设置 `DEVFLOW_RUN_LIVE_LLM=1` 且配置 `LLM_API_KEY` 后运行，会产生模型费用。
 
+运行整套测试时，不要把 `MILVUS_ENABLED`、`RAG_LLM_ENABLED`、`RAGAS_ENABLED` 全局设为 false：部分用例会断言这些开关默认开启时的行为；如果本机系统代理未绕过 localhost，可设置 `NO_PROXY=127.0.0.1,localhost,::1`。
+
 CI（GitHub Actions）在每次 push / PR 到 `main` 时运行：
 
-- 后端：Python 3.12，离线环境变量，`python -m pytest app/tests -q`；
+- 后端：Python 3.12，SQLite 内存库，`python -m pytest app/tests -q`；
 - 前端：Node 20，`npm ci`、`npm run lint`、`npm run build`。
 
 详见 [.github/workflows/ci.yml](.github/workflows/ci.yml)。

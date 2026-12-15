@@ -6,6 +6,6 @@ DevFlow AI 的源码和配置以当前 Git checkout 为权威来源。Git checko
 
 适合进入 RAG 的是会反复使用的非结构化知识，例如 Issue 描述、PR 说明与 Review 评论、失败 CI 日志、项目说明、上传知识和已批准的长期记忆。团队成员、实时状态、统计和派生报告等结构化信息应查询数据库或 API。
 
-本文件是用于课程固定问答回归的说明资料，不是对任意目标仓库实时源码的证明。需要验证具体代码行为时，仍应通过当前工作区和实际测试核对。
+本文件是用于固定问答回归的说明资料，不是对任意目标仓库实时源码的证明。需要验证具体代码行为时，仍应通过当前工作区和实际测试核对。
 
 核对源码：`README.md` 的 RAG 知识问答系统；`backend/app/services/rag/source_policy.py`；`backend/app/services/rag/vector_store.py` 的源码写入限制。

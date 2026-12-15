@@ -1,10 +1,8 @@
-# 第 15.2 节：固定评测集与配套知识
+# 固定评测集与配套知识
 
-2026-10-23 固定评测集补齐版完整源码包已经包含本目录，不需要另找一个第 15 章 ZIP。普通版和详细注释版使用相同的数据与导入脚本。此前的依赖修复和历史工具微压缩修复均已保留。
+这套题目是针对当前项目人工整理的回归基线，不是外部盲测集。它用 5 条固定题目检查来源核验、专用 Agent、上下文装配、评测输入和不完整评分判定。
 
-这套题目是针对当前交付代码人工整理的课程回归基线，不是从缺失目录中恢复的旧文件，也不是外部盲测集。它用 5 条固定题目检查来源核验、专用 Agent、上下文装配、评测输入和不完整评分判定。
-
-## 包内文件
+## 文件清单
 
 - `evals/rag_cases.json`：固定题目、参考答案、预期来源文件和硬规则。套件 ID 为 `devflow-real-project-rag-baseline`。
 - `knowledge_base/01_project_overview.md`：项目定位与 Issue、PR、CI 专用 Agent。
@@ -15,9 +13,9 @@
 
 **只上传 `knowledge_base` 中的四份 Markdown。不要把 `rag_cases.json` 或本说明上传为知识文档。** 题目和参考答案留给评测器使用；四份知识文档才是被检索的材料。
 
-## 先检查解压内容
+## 先检查数据
 
-进入 ZIP 解压后的 `DevFlow-AI` 根目录，也就是同时包含 `backend`、`frontend`、`scripts`、`docs` 的目录，运行：
+在同时包含 `backend`、`frontend`、`scripts`、`docs` 的项目根目录运行：
 
 ```powershell
 python scripts/prepare_eval_data.py --check
@@ -35,7 +33,7 @@ python scripts/prepare_eval_data.py --check
 .\backend\.venv\Scripts\python.exe scripts/prepare_eval_data.py --demo-repo
 ```
 
-`--demo-repo` 创建或复用 `course-demo/devflow-eval-course` 这个本地仓库记录，不验证或同步 GitHub，不要求这个名称对应真实远端仓库。它不会更改已有真实仓库的配置。做这个独立课程练习时，建议在 `.env` 设置 `AUTO_SYNC_ENABLED=false` 后重启后端，避免后台定时同步演示记录。
+`--demo-repo` 创建或复用 `course-demo/devflow-eval-course` 这个本地仓库记录，不验证或同步 GitHub，不要求这个名称对应真实远端仓库。它不会更改已有真实仓库的配置。做独立演示时，建议在 `.env` 设置 `AUTO_SYNC_ENABLED=false` 后重启后端，避免后台定时同步演示记录。
 
 如果希望使用自己已连接的仓库，改为明确指定它的 UUID。二者只选一个：
 
@@ -45,7 +43,7 @@ python scripts/prepare_eval_data.py --check
 
 脚本会上传四份知识文档，输出仓库 UUID，并确认固定套件 `ready=true`、`missing_sources=[]`、套件 SHA-256 与本地文件相同。重复执行时相同内容由上传 API 去重。发现同名但内容不同的旧来源时，脚本拒绝混用；请换一个干净的练习仓库，或在界面中明确删除旧来源后再导入。
 
-后端不是 8000 端口时，加上 `--api-base-url http://127.0.0.1:实际端口`。如果提示找不到套件或 Hash 不同，请确认后端是从这次新包启动的，而不是仍在运行旧目录里的服务。
+后端不是 8000 端口时，加上 `--api-base-url http://127.0.0.1:实际端口`。如果提示找不到套件或 Hash 不同，请确认后端是从本次启动的同一目录运行的，而不是仍在运行旧目录里的服务。
 
 ## 执行固定评测
 

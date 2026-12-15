@@ -30,21 +30,15 @@
 开发时建议：
 
 - 不要提交 `.env`、真实密钥、Token、数据库文件、日志和本地数据目录；[.gitignore](.gitignore) 已忽略常见文件。
-- 离线运行测试时，可复用以下环境变量（与 CI 一致）：
+- 离线运行测试时，只需把应用数据库指向 SQLite 内存库（与 CI 一致）：
 
   ```powershell
   $env:DATABASE_URL="sqlite+pysqlite:///:memory:"
-  $env:MILVUS_ENABLED="false"
-  $env:EMBEDDING_PROVIDER="deterministic"
-  $env:EMBEDDING_MODEL="deterministic-demo"
-  $env:EMBEDDING_DIMENSIONS="128"
-  $env:AUTO_SYNC_ENABLED="false"
-  $env:RAG_LLM_ENABLED="false"
-  $env:RAGAS_ENABLED="false"
-  $env:DEMO_MODE="true"
-  $env:LLM_API_KEY=""
   ```
 
+  测试大多自带临时数据库与假客户端；不要用环境变量全局关闭 `MILVUS_ENABLED`、`RAG_LLM_ENABLED`、`RAGAS_ENABLED` 来跑整套测试——部分用例断言默认开启时的行为。`scripts/start_rag.ps1` 中的关闭开关仅用于本地演示，不适用于测试。
+
+- 如果本机开启了系统代理且代理未绕过 localhost，连接本地测试服务器的用例可能失败；可先设置 `$env:NO_PROXY="127.0.0.1,localhost,::1"`。
 - 需要 PostgreSQL 的测试默认跳过，设置 `DEVFLOW_TEST_POSTGRES_URL` 后可运行。
 - 需要真实模型的测试默认跳过，仅在设置 `DEVFLOW_RUN_LIVE_LLM=1` 且配置 `LLM_API_KEY` 时运行，会产生费用，请谨慎使用。
 

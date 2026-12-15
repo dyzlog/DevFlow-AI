@@ -41,9 +41,9 @@ DevFlow AI is a **full-stack AI Agent workspace for GitHub pull request and issu
 | --- | --- |
 | ![Home chat workspace](docs/images/dashboard.png) | ![RAG knowledge base](docs/images/rag.png) |
 
-| Issue analysis | Multi-agent workflow runs |
+| Issue analysis | ChatAgent RAGAS evaluation |
 | --- | --- |
-| ![Issue analysis](docs/images/issues.png) | ![Workflow runs](docs/images/workflow-runs.png) |
+| ![Issue analysis](docs/images/issues.png) | ![Evaluation workbench](docs/images/evals.png) |
 
 > Screenshots come from the local SQLite demo environment (see [Local demo mode](#local-demo-mode)) using built-in synthetic demo data, without connecting to a real GitHub repository.
 
@@ -353,9 +353,11 @@ Tests use in-memory/temporary SQLite by default and never touch real GitHub or p
 - tests needing a dedicated PostgreSQL database: set `DEVFLOW_TEST_POSTGRES_URL` (tests create and clean up dedicated temporary schemas);
 - tests needing a live model: set `DEVFLOW_RUN_LIVE_LLM=1` and configure `LLM_API_KEY`; model costs apply.
 
+When running the full suite, do not globally set `MILVUS_ENABLED`, `RAG_LLM_ENABLED` or `RAGAS_ENABLED` to false: some tests assert the default-enabled behavior. If a local system proxy does not bypass localhost, set `NO_PROXY=127.0.0.1,localhost,::1`.
+
 CI (GitHub Actions) runs on every push / PR to `main`:
 
-- backend: Python 3.12, offline env vars, `python -m pytest app/tests -q`;
+- backend: Python 3.12, in-memory SQLite, `python -m pytest app/tests -q`;
 - frontend: Node 20, `npm ci`, `npm run lint`, `npm run build`.
 
 See [.github/workflows/ci.yml](.github/workflows/ci.yml).
