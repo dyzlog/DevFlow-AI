@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🔐 报告安全漏洞
+    url: https://github.com/dyzlog/DevFlow-AI/security/advisories/new
+    about: 请勿在公开 Issue 中披露安全漏洞，使用 GitHub 私密漏洞报告。
+  - name: 📖 使用与配置文档
+    url: https://github.com/dyzlog/DevFlow-AI/blob/main/README.md
+    about: 快速开始、环境变量、RAG 与评测说明都在 README 中。
+  - name: 💬 提问与讨论
+    url: https://github.com/dyzlog/DevFlow-AI/discussions
+    about: 适合询问使用方式、分享想法或展示你的用法。
