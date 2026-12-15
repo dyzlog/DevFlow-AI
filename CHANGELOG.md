@@ -9,9 +9,17 @@
 - 重写 [README.md](README.md) 并新增 [README.en.md](README.en.md)：补充界面截图、本地演示模式、配置说明、RAG、评测与并发同步细节。
 - 新增 [LICENSE](LICENSE)（MIT）、[CONTRIBUTING.md](CONTRIBUTING.md)、[SECURITY.md](SECURITY.md)、[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)、Issue/PR 模板、Dependabot 与 GitHub Actions CI（[.github/workflows/ci.yml](.github/workflows/ci.yml)）。
 - 新增界面截图：`docs/images/dashboard.png`、`docs/images/rag.png`、`docs/images/issues.png`、`docs/images/evals.png`，均来自本地 SQLite 演示环境与合成演示数据。
-- 清理文档中残留的课程表述，并同步更新 [docs/architecture/security.md](docs/architecture/security.md) 以如实描述当前权限与写回边界。
+- 清理文档中残留的历史表述，并同步更新 [docs/architecture/security.md](docs/architecture/security.md) 以如实描述当前权限与写回边界。
 - 补全 [docs/api/openapi.md](docs/api/openapi.md)（按领域列出全部 101 个端点），完善 [docs/architecture/system_design.md](docs/architecture/system_design.md) 与 [docs/architecture/database_schema.md](docs/architecture/database_schema.md)，并修正 [docs/architecture/agent_workflow.md](docs/architecture/agent_workflow.md) 中关于安全写回的过期描述。
 - `scripts/start_rag.ps1` 增加 UTF-8 BOM，修复 Windows PowerShell 5.1 下中文解析失败的问题。
+
+### 仓库清理与依赖维护
+
+- 清除了与早期课程相关的命名和文档记录：演示仓库改为 `devflow-demo/devflow-sample-api`、评测演示仓库改为 `devflow-demo/devflow-eval-demo`、评测运行改为 `devflow-fixed-rag-eval`、结果文件示例改为 `.data/eval-demo-result.json` / `.data/eval-demo-partial.json`；相关文档、脚本、测试与截图同步更新。
+- 删除两个未被引用的旧脚本（简历模板生成与图片归档辅助工具）。
+- [.github/dependabot.yml](.github/dependabot.yml) 为 pip、npm、github-actions 统一忽略 `semver-major` 更新，并关闭了此前由首轮扫描创建的 10 个 Dependabot PR。
+- 前端升级 `next` 与 `eslint-config-next` 到 `15.5.29`（保持 15.x 精确版本），并执行 `npm audit fix` 修复无需破坏性变更的依赖告警；`npm audit` 剩余 2 项（Next.js 15.x 及其内置 postcss），修复需要升级到 Next.js 16 主版本。
+- 重新生成 `docs/images/` 下的四张界面截图，改用新的演示仓库命名。
 
 ### 验证
 

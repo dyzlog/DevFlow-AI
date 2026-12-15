@@ -79,7 +79,7 @@ def test_dataset_check_rejects_broken_distribution(tmp_path, broken):
 def test_api_import_is_idempotent_and_source_mapping_is_repo_scoped(dataset_api):
     client, factory = dataset_api
     dataset = prepare.load_dataset()
-    created = client.post("/api/repos/connect", json={"owner": "course-demo", "repo": "empty", "demo_mode": True}).json()
+    created = client.post("/api/repos/connect", json={"owner": "devflow-demo", "repo": "empty", "demo_mode": True}).json()
     empty_repo_id = created["repo_id"]
     before = client.get("/api/evals/suites", params={"repo_id": empty_repo_id}).json()[0]
     assert before["ready"] is False

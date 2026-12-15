@@ -1,4 +1,4 @@
-"""Import the bundled course knowledge and verify the fixed evaluation suite."""
+"""Import the bundled sample knowledge and verify the fixed evaluation suite."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from uuid import UUID
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SUITE_PATH = PROJECT_ROOT / "docs" / "datas" / "evals" / "rag_cases.json"
 KNOWLEDGE_DIR = PROJECT_ROOT / "docs" / "datas" / "knowledge_base"
-DEMO_FULL_NAME = "course-demo/devflow-eval-course"
+DEMO_FULL_NAME = "devflow-demo/devflow-eval-demo"
 
 
 def load_dataset(suite_path: Path = SUITE_PATH, knowledge_dir: Path = KNOWLEDGE_DIR) -> dict:
@@ -65,7 +65,7 @@ def prepare_dataset(client, dataset: dict, *, repo_id: str | None, demo_repo: bo
             repo_id = str(existing["id"])
         else:
             created = response_json(client.post("/api/repos/connect", json={
-                "owner": "course-demo", "repo": "devflow-eval-course", "demo_mode": True,
+                "owner": "devflow-demo", "repo": "devflow-eval-demo", "demo_mode": True,
             }))
             repo_id = str(created["repo_id"])
     if not repo_id:
@@ -78,7 +78,7 @@ def prepare_dataset(client, dataset: dict, *, repo_id: str | None, demo_repo: bo
         conflicts = [row for row in existing if (row.get("metadata") or {}).get("filename") == name
                      and (row.get("metadata") or {}).get("checksum") != checksum]
         if conflicts:
-            raise RuntimeError(f"A different version of {name} is already indexed. Use a clean course repository or remove the old knowledge explicitly.")
+            raise RuntimeError(f"A different version of {name} is already indexed. Use a clean demo repository or remove the old knowledge explicitly.")
     uploads = []
     for name, path in dataset["files"].items():
         with path.open("rb") as stream:
@@ -103,7 +103,7 @@ def prepare_dataset(client, dataset: dict, *, repo_id: str | None, demo_repo: bo
 
 def run_evaluation(client, prepared: dict, *, run_judge: bool, wait_seconds: int) -> dict:
     queued = response_json(client.post("/api/evals/rag/run", json={
-        "name": "course-fixed-rag-eval", "repo_id": prepared["repo_id"],
+        "name": "devflow-fixed-rag-eval", "repo_id": prepared["repo_id"],
         "suite_id": prepared["evaluation_set"]["id"], "top_k": 5, "run_judge": run_judge,
     }))
     eval_id = queued["eval_id"]
@@ -122,7 +122,7 @@ def main(argv: list[str] | None = None) -> int:
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument("--check", action="store_true", help="Validate bundled files without a server or API key.")
     target.add_argument("--repo-id", type=UUID, help="Import into an existing repository UUID.")
-    target.add_argument("--demo-repo", action="store_true", help="Create/reuse a local course repository record without GitHub calls.")
+    target.add_argument("--demo-repo", action="store_true", help="Create/reuse a local demo repository record without GitHub calls.")
     parser.add_argument("--api-base-url", default="http://127.0.0.1:8000")
     parser.add_argument("--run", action="store_true", help="Submit the fixed suite and wait for a terminal result; model calls may incur costs.")
     parser.add_argument("--without-judge", action="store_true", help="Only check the execution path, never claim full RAGAS quality passed.")

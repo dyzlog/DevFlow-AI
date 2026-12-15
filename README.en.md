@@ -167,7 +167,7 @@ This requires `backend\.venv` with backend dependencies installed and `frontend\
 
 - uses SQLite (`.data/devflow-local-demo.db`) and disables Milvus;
 - uses deterministic embeddings and heuristic reranking, and disables the `0.8` score threshold on the demo knowledge base;
-- starts the backend at `127.0.0.1:8000` and the frontend at `127.0.0.1:3000`, seeded with the built-in demo repository `course-demo/devflow-sample-api` (3 issues, 1 PR, 2 workflow runs).
+- starts the backend at `127.0.0.1:8000` and the frontend at `127.0.0.1:3000`, seeded with the built-in demo repository `devflow-demo/devflow-sample-api` (3 issues, 1 PR, 2 workflow runs).
 
 This mode validates pages, upload/parsing, relational storage, the keyword branch of hybrid retrieval and citation rendering, but vector retrieval reports `degraded` — it does **not** prove the full RAG pipeline works. To validate vector recall, hybrid retrieval and reindexing, start PostgreSQL, etcd, MinIO and Milvus as above. With `LLM_API_KEY` configured, `.\scripts\start_rag.ps1 -UseConfiguredLLM` enables model generation.
 
@@ -278,7 +278,7 @@ Once the backend is ready, import knowledge with the backend virtualenv Python a
 Use `--repo-id <repo-uuid>` for an existing repository. To submit and wait for results directly (real model and Judge calls incur cost):
 
 ```powershell
-.\backend\.venv\Scripts\python.exe scripts/prepare_eval_data.py --demo-repo --run --output .data/eval-course-result.json
+.\backend\.venv\Scripts\python.exe scripts/prepare_eval_data.py --demo-repo --run --output .data/eval-demo-result.json
 ```
 
 After starting the app, open `http://127.0.0.1:3000/evals`, select the repository, fixed suite and Top-K, then click "Run fixed RAGAS evaluation". Evaluation runs the production ChatAgent and tools in an isolated session, collects pre-retrieval and agent re-retrieval evidence, then computes Context Precision, Context Recall, Faithfulness, Answer Relevancy and Agent Goal Accuracy using the Ragas 0.4 Collections API. Results store suite hash, thresholds, per-case tool traces, retrieval evidence, hard rules and failure diagnostics for baseline regression.

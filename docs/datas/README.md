@@ -33,7 +33,7 @@ python scripts/prepare_eval_data.py --check
 .\backend\.venv\Scripts\python.exe scripts/prepare_eval_data.py --demo-repo
 ```
 
-`--demo-repo` 创建或复用 `course-demo/devflow-eval-course` 这个本地仓库记录，不验证或同步 GitHub，不要求这个名称对应真实远端仓库。它不会更改已有真实仓库的配置。做独立演示时，建议在 `.env` 设置 `AUTO_SYNC_ENABLED=false` 后重启后端，避免后台定时同步演示记录。
+`--demo-repo` 创建或复用 `devflow-demo/devflow-eval-demo` 这个本地仓库记录，不验证或同步 GitHub，不要求这个名称对应真实远端仓库。它不会更改已有真实仓库的配置。做独立演示时，建议在 `.env` 设置 `AUTO_SYNC_ENABLED=false` 后重启后端，避免后台定时同步演示记录。
 
 如果希望使用自己已连接的仓库，改为明确指定它的 UUID。二者只选一个：
 
@@ -50,7 +50,7 @@ python scripts/prepare_eval_data.py --check
 前端启动后打开 `http://127.0.0.1:3000/evals`，选择刚才导入的仓库和「DevFlow AI 固定知识问答基线（2026-10-23）」，再运行固定评测。也可以直接通过脚本提交并等待最终结果：
 
 ```powershell
-.\backend\.venv\Scripts\python.exe scripts/prepare_eval_data.py --demo-repo --run --output .data/eval-course-result.json
+.\backend\.venv\Scripts\python.exe scripts/prepare_eval_data.py --demo-repo --run --output .data/eval-demo-result.json
 ```
 
 这条命令会真实调用当前配置的 ChatAgent 模型与 Judge，可能产生模型费用。脚本默认最多等待 1800 秒；超时后保留 Eval ID，可以在界面或 `GET /api/evals/{eval_id}` 查询原任务，不要反复提交。
@@ -62,7 +62,7 @@ POST /api/evals/rag/run
 Content-Type: application/json
 
 {
-  "name": "course-fixed-rag-eval",
+  "name": "devflow-fixed-rag-eval",
   "repo_id": "替换为脚本输出的仓库UUID",
   "suite_id": "devflow-real-project-rag-baseline",
   "top_k": 5,
@@ -85,7 +85,7 @@ python -m pytest app/tests/test_eval_dataset.py app/tests/test_eval_runner.py -q
 项目已有的 `scripts/start_rag.ps1` 提供 SQLite、deterministic Embedding 和关闭 Milvus 的演示环境。演示后端就绪后，可以另开终端，在项目根目录运行：
 
 ```powershell
-.\backend\.venv\Scripts\python.exe scripts/prepare_eval_data.py --demo-repo --run --without-judge --output .data/eval-course-partial.json
+.\backend\.venv\Scripts\python.exe scripts/prepare_eval_data.py --demo-repo --run --without-judge --output .data/eval-demo-partial.json
 ```
 
 关闭 Judge 只能检查数据导入、固定套件和后台调用链，脚本会返回非零退出码 `2`，因为完整质量没有通过。它可能得到 `partial` 或硬规则失败；不会把缺模型的兜底答案、关键词检索或未计算的语义指标包装成完整 RAGAS 验收。正常完整质量通过的退出码为 `0`，文件、接口或超时错误为 `1`，完成执行但质量未通过为 `2`。

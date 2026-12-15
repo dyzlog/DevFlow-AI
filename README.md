@@ -167,7 +167,7 @@ npm run dev
 
 - 使用 SQLite（`.data/devflow-local-demo.db`）并关闭 Milvus；
 - 使用 deterministic embedding 与启发式重排，停用演示知识库的 `0.8` 分数阈值；
-- 启动后端 `127.0.0.1:8000` 与前端 `127.0.0.1:3000`，并写入内置演示仓库 `course-demo/devflow-sample-api`（3 个 Issue、1 个 PR、2 个 Workflow Run）。
+- 启动后端 `127.0.0.1:8000` 与前端 `127.0.0.1:3000`，并写入内置演示仓库 `devflow-demo/devflow-sample-api`（3 个 Issue、1 个 PR、2 个 Workflow Run）。
 
 该模式可验证页面、上传解析、关系库存储、Hybrid 的关键词分支与引用展示，但向量检索状态会明确显示 `degraded`，**不能用来证明完整 RAG 已经跑通**。要验证向量召回、混合检索与重建索引，请按上面的步骤启动 PostgreSQL、etcd、MinIO 与 Milvus。已配置 `LLM_API_KEY` 时，可使用 `.\scripts\start_rag.ps1 -UseConfiguredLLM` 启用模型生成。
 
@@ -278,7 +278,7 @@ python scripts/prepare_eval_data.py --check
 已有仓库可以改用 `--repo-id <仓库UUID>`。也可以直接提交并等待结果（会真实调用模型与 Judge，可能产生费用）：
 
 ```powershell
-.\backend\.venv\Scripts\python.exe scripts/prepare_eval_data.py --demo-repo --run --output .data/eval-course-result.json
+.\backend\.venv\Scripts\python.exe scripts/prepare_eval_data.py --demo-repo --run --output .data/eval-demo-result.json
 ```
 
 启动主应用后打开 `http://127.0.0.1:3000/evals`，选择仓库、固定评测集和 Top-K，再点击「运行固定 RAGAS 评测」。评测会在隔离会话中真实运行生产 ChatAgent 和工具集，收集预检索与 Agent 二次检索证据，然后使用 Ragas 0.4 Collections API 计算 Context Precision、Context Recall、Faithfulness、Answer Relevancy 和 Agent Goal Accuracy。结果会保存评测集 Hash、阈值、逐题工具轨迹、检索证据、硬规则与失败诊断，便于对同一基线做回归。
