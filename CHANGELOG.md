@@ -10,6 +10,7 @@
 - 新增 [LICENSE](LICENSE)（MIT）、[CONTRIBUTING.md](CONTRIBUTING.md)、[SECURITY.md](SECURITY.md)、[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)、Issue/PR 模板、Dependabot 与 GitHub Actions CI（[.github/workflows/ci.yml](.github/workflows/ci.yml)）。
 - 新增界面截图：`docs/images/dashboard.png`、`docs/images/rag.png`、`docs/images/issues.png`、`docs/images/evals.png`，均来自本地 SQLite 演示环境与合成演示数据。
 - 清理文档中残留的课程表述，并同步更新 [docs/architecture/security.md](docs/architecture/security.md) 以如实描述当前权限与写回边界。
+- 补全 [docs/api/openapi.md](docs/api/openapi.md)（按领域列出全部 101 个端点），完善 [docs/architecture/system_design.md](docs/architecture/system_design.md) 与 [docs/architecture/database_schema.md](docs/architecture/database_schema.md)，并修正 [docs/architecture/agent_workflow.md](docs/architecture/agent_workflow.md) 中关于安全写回的过期描述。
 - `scripts/start_rag.ps1` 增加 UTF-8 BOM，修复 Windows PowerShell 5.1 下中文解析失败的问题。
 
 ### 验证
