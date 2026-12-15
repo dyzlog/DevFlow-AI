@@ -15,7 +15,7 @@
 
 ### 仓库清理与依赖维护
 
-- 清除了与早期课程相关的命名和文档记录：演示仓库改为 `devflow-demo/devflow-sample-api`、评测演示仓库改为 `devflow-demo/devflow-eval-demo`、评测运行改为 `devflow-fixed-rag-eval`、结果文件示例改为 `.data/eval-demo-result.json` / `.data/eval-demo-partial.json`；相关文档、脚本、测试与截图同步更新。
+- 统一演示与评测的示例命名：演示仓库改为 `devflow-demo/devflow-sample-api`、评测演示仓库改为 `devflow-demo/devflow-eval-demo`、评测运行改为 `devflow-fixed-rag-eval`、结果文件示例改为 `.data/eval-demo-result.json` / `.data/eval-demo-partial.json`；相关文档、脚本、测试与截图同步更新。
 - 删除两个未被引用的旧脚本（简历模板生成与图片归档辅助工具）。
 - [.github/dependabot.yml](.github/dependabot.yml) 为 pip、npm、github-actions 统一忽略 `semver-major` 更新，并关闭了此前由首轮扫描创建的 10 个 Dependabot PR。
 - 前端升级 `next` 与 `eslint-config-next` 到 `15.5.29`（保持 15.x 精确版本），并执行 `npm audit fix` 修复无需破坏性变更的依赖告警；`npm audit` 剩余 2 项（Next.js 15.x 及其内置 postcss），修复需要升级到 Next.js 16 主版本。
